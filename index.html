@@ -205,6 +205,7 @@
                     <button @click="activeTab = 'cmd'" :class="activeTab === 'cmd' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">一键安装</button>
                     <button @click="activeTab = 'deploy'" :class="activeTab === 'deploy' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">一键自动部署</button>
                     <button @click="activeTab = 'offline'" :class="activeTab === 'offline' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">离线包下载</button>
+                    <button @click="activeTab = 'zh'" :class="activeTab === 'zh' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">Codex汉化</button>
                     <button @click="activeTab = 'mac'" :class="activeTab === 'mac' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">Mac专属</button>
                     <button @click="activeTab = 'clandian'" :class="activeTab === 'clandian' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest transition-all shrink-0">Clandian插件</button>
                 </div>
@@ -309,6 +310,27 @@
                                 <button onclick="copyText('https://apps.microsoft.com/detail/9plm9xgg6vks?hl=zh-CN&gl=CN', this)" class="px-6 py-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl text-xs font-bold hover:text-brand-500 transition-all">复制</button>
                             </div>
                             <p class="text-zinc-500 text-xs italic">解析工具：<a href="https://store.rg-adguard.net/" target="_blank" class="text-emerald-500 font-bold hover:underline">store.rg-adguard.net</a></p>
+                        </div>
+                    </div>
+                    <div x-show="activeTab === 'zh'" class="space-y-6 not-italic" x-cloak>
+                        <div class="flex items-center gap-2 text-xs text-amber-500 dark:text-amber-400 font-bold italic">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/></svg>
+                            <span>请以 <span class="text-emerald-500 dark:text-emerald-400">PowerShell</span> 身份运行下方命令</span>
+                        </div>
+
+                        <div class="bg-zinc-950 rounded-xl p-5 relative group border border-zinc-800 inset-shadow">
+                            <code class="text-sm font-mono text-zinc-300">irm https://gitee.com/zhenglei410/codex-i18n-cache-seeder/raw/main/codex-zh.ps1 | iex</code>
+                            <button onclick="copyText('irm https://gitee.com/zhenglei410/codex-i18n-cache-seeder/raw/main/codex-zh.ps1 | iex', this)" class="absolute right-4 top-4 p-2 rounded-lg bg-zinc-800 text-zinc-400 hover:text-white opacity-0 group-hover:opacity-100 transition-all"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"/></svg></button>
+                        </div>
+
+                        <div class="pt-6 border-t border-zinc-100 dark:border-zinc-800 text-sm">
+                            <p class="text-emerald-500 font-bold tracking-tight underline inline-flex items-center gap-1.5">
+                                项目地址：
+                                <a href="https://gitee.com/zhenglei410/codex-i18n-cache-seeder" target="_blank" rel="noopener" class="text-brand-500 font-extrabold hover:underline inline-flex items-center gap-1">
+                                    点此直达
+                                    <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                                </a>
+                            </p>
                         </div>
                     </div>
                     <div x-show="activeTab === 'mac'" class="space-y-3.5 not-italic" x-cloak>
