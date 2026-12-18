@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth">
+<html lang="zh-CN" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Codex 安装全指南</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script defer src="https://registry.npmmirror.com/alpinejs/3.14.9/files/dist/cdn.min.js"></script>
+    <link href="https://registry.npmmirror.com/aos/2.3.4/files/dist/aos.css" rel="stylesheet">
+    <script src="https://registry.npmmirror.com/aos/2.3.4/files/dist/aos.js"></script>
 
     <script>
         tailwind.config = {
@@ -75,11 +75,21 @@
         ::-webkit-scrollbar-thumb { background: #352f2a; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #ff6f1e; }
         ::selection { background: rgba(255, 111, 30, 0.2); color: #ff6f1e; }
+        /* Tailwind 到位前的兜底：锁定首屏底色，避免深浅闪变 */
+        html { background: #141312; color: #f4f4f5; }
+        html:not(.dark) { background: #fdfbf9; color: #2b1a07; }
     </style>
+    <script>
+        // 首屏前定主题，默认深色；用户手动切过则沿用其选择
+        try {
+            if (localStorage.getItem('codex_theme') === 'light') {
+                document.documentElement.classList.remove('dark');
+            }
+        } catch (e) {}
+    </script>
 </head>
-<body x-data="{ darkMode: true, activeTab: 'cmd' }" 
-      :class="darkMode ? 'dark bg-dark-bg text-zinc-100' : 'bg-paper-canvas text-paper-ink'"
-      class="antialiased transition-colors duration-300">
+<body x-data="{ activeTab: 'cmd' }" 
+      class="antialiased bg-paper-canvas dark:bg-dark-bg text-paper-ink dark:text-zinc-100 transition-colors duration-300">
 
     <!-- 访问密码拦截层 -->
     <div id="passwordOverlay" class="fixed inset-0 z-[100] flex items-center justify-center bg-zinc-950/95 backdrop-blur-md hidden">
@@ -150,9 +160,9 @@
                 <a href="https://www.16688.com.cn/shop/S789036" target="_blank" class="hover:text-brand-500 transition-colors">GPT代充</a>
             </div>
 
-            <button @click="darkMode = !darkMode" class="p-2 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors">
-                <svg x-show="!darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-                <svg x-show="darkMode" class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+            <button onclick="toggleTheme()" title="切换深浅主题" class="p-2 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors">
+                <svg id="iconMoon" class="w-5 h-5" style="display:none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                <svg id="iconSun" class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
             </button>
         </div>
     </nav>
@@ -1385,7 +1395,20 @@ https://github.com/upstash/context7</code>
 </footer>
 
 <script>
-    AOS.init({ duration: 800, once: true });
+    if (typeof AOS !== 'undefined') { AOS.init({ duration: 800, once: true }); }
+
+    // 主题切换脱离 Alpine，CDN 未加载时也能正常工作
+    function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('iconMoon').style.display = isDark ? 'none' : '';
+        document.getElementById('iconSun').style.display = isDark ? '' : 'none';
+    }
+    function toggleTheme() {
+        const next = !document.documentElement.classList.contains('dark');
+        applyTheme(next);
+        try { localStorage.setItem('codex_theme', next ? 'dark' : 'light'); } catch (e) {}
+    }
+    applyTheme(document.documentElement.classList.contains('dark'));
 
     function copyText(text, btn) {
         navigator.clipboard.writeText(text).then(() => {
