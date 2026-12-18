@@ -212,14 +212,25 @@
             </div>
             <div class="bg-white dark:bg-dark-card border border-zinc-200 dark:border-zinc-800 rounded-3xl overflow-hidden shadow-xl">
                 <div class="flex border-b border-zinc-200 dark:border-zinc-800 overflow-x-auto">
-                    <button @click="activeTab = 'cmd'" :class="activeTab === 'cmd' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">一键安装</button>
-                    <button @click="activeTab = 'deploy'" :class="activeTab === 'deploy' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">一键自动部署</button>
-                    <button @click="activeTab = 'offline'" :class="activeTab === 'offline' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">离线包下载</button>
-                    <button @click="activeTab = 'zh'" :class="activeTab === 'zh' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">Codex汉化</button>
-                    <button @click="activeTab = 'mac'" :class="activeTab === 'mac' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">Mac专属</button>
-                    <button @click="activeTab = 'clandian'" :class="activeTab === 'clandian' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-b-2 border-brand-500 font-bold' : 'text-zinc-400'" class="px-8 py-4 text-xs tracking-widest transition-all shrink-0">Clandian插件</button>
+                    <button @click="activeTab = 'cli'" :class="activeTab === 'cli' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-brand-500' : 'text-zinc-400 border-transparent'" class="border-b-2 px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">Codex CLI</button>
+                    <button @click="activeTab = 'cmd'" :class="activeTab === 'cmd' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-brand-500' : 'text-zinc-400 border-transparent'" class="border-b-2 px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">一键安装</button>
+                    <button @click="activeTab = 'deploy'" :class="activeTab === 'deploy' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-brand-500' : 'text-zinc-400 border-transparent'" class="border-b-2 px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">一键自动部署</button>
+                    <button @click="activeTab = 'offline'" :class="activeTab === 'offline' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-brand-500' : 'text-zinc-400 border-transparent'" class="border-b-2 px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">离线包下载</button>
+                    <button @click="activeTab = 'zh'" :class="activeTab === 'zh' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-brand-500' : 'text-zinc-400 border-transparent'" class="border-b-2 px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">Codex汉化</button>
+                    <button @click="activeTab = 'mac'" :class="activeTab === 'mac' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-brand-500' : 'text-zinc-400 border-transparent'" class="border-b-2 px-8 py-4 text-xs tracking-widest uppercase transition-all shrink-0">Mac专属</button>
+                    <button @click="activeTab = 'clandian'" :class="activeTab === 'clandian' ? 'bg-zinc-50 dark:bg-zinc-900/50 text-brand-500 border-brand-500' : 'text-zinc-400 border-transparent'" class="border-b-2 px-8 py-4 text-xs tracking-widest transition-all shrink-0">Clandian插件</button>
                 </div>
                 <div class="p-8 italic">
+                    <div x-show="activeTab === 'cli'" class="space-y-4" x-cloak>
+                        <div class="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 font-bold italic">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>官方 CLI 安装命令，需 <span class="text-emerald-500 dark:text-emerald-400">Node.js 16+</span>，<span class="text-emerald-500 dark:text-emerald-400">Windows / Mac 通用</span>（Linux 同样支持）</span>
+                        </div>
+                        <div class="bg-zinc-950 rounded-xl p-5 relative group border border-zinc-800 inset-shadow">
+                            <code class="text-sm font-mono text-zinc-300">npm install -g @openai/codex@latest</code>
+                            <button onclick="copyText('npm install -g @openai/codex@latest', this)" class="absolute right-4 top-4 p-2 rounded-lg bg-zinc-800 text-zinc-400 hover:text-white opacity-0 group-hover:opacity-100 transition-all"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"/></svg></button>
+                        </div>
+                    </div>
                     <div x-show="activeTab === 'cmd'" class="space-y-4">
                         <div class="flex items-center gap-2 text-xs text-amber-500 dark:text-amber-400 font-bold italic">
                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/></svg>
@@ -399,6 +410,13 @@
                                     <span>下载 Codex-latest-x64.dmg</span>
                                 </a>
                             </div>
+                        </div>
+
+                        <!-- 系统版本兼容说明 -->
+                        <div class="flex items-center gap-2 p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
+                            <svg class="w-4 h-4 shrink-0 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span class="font-bold text-zinc-700 dark:text-zinc-200">兼容系统：</span>
+                            <span class="text-zinc-500 dark:text-zinc-400">最低要求 macOS 14</span>
                         </div>
                     </div>
                     <div x-show="activeTab === 'clandian'" class="space-y-6 not-italic" x-cloak>
